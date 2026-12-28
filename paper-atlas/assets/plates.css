@@ -1,0 +1,24 @@
+figure.plate{margin:1.6rem 0 2rem;border-top:1px solid #dbe5dc;padding:1.05rem 0 0;color:#24362f;break-inside:avoid}
+.plate figcaption{display:flex;gap:.45rem;flex-direction:column;line-height:1.56;text-align:left;font:inherit;margin:0 0 .7rem}
+.plate .plate-ref{font:600 .82rem/1.5 system-ui,sans-serif;letter-spacing:.035em;color:#20614d}
+.plate figcaption strong{font:650 1.12rem/1.56 "Noto Serif SC","Songti SC",serif}
+.plate .plate-trigger{display:block;width:100%;position:relative;overflow:hidden;margin:0;padding:0;border:1px solid #e1e6dd;border-radius:6px;background:white;color:#264a3e;cursor:zoom-in}
+.plate-trigger span{display:block;text-align:right;background:#f7f9f6;border-top:1px solid #edf0eb;padding:5px 13px;font:500 .79rem/1.5 system-ui,sans-serif}
+.plate .plate-trigger img{display:block;max-width:100%;width:100%;height:auto;max-height:66vh;object-fit:contain;margin:auto}
+.plate .plate-trigger:hover{border-color:#668f7d}
+.plate .plate-trigger:focus-visible,.plate-viewer button:focus-visible{outline:3px solid #b2712d;outline-offset:2px}
+.plate .plate-read{font-size:1rem;line-height:1.87;margin:.7rem 0 .3rem;color:#2b4037}
+.plate .plate-credit{font-size:.8rem;line-height:1.65;display:block;text-align:left;color:#53665d;overflow-wrap:anywhere}
+dialog.plate-viewer{position:fixed;inset:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;background:white;margin:0;padding:0;border:none;border-radius:0;box-shadow:none;overflow:hidden;color:#20332b}
+dialog.plate-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.plate-viewer::backdrop{background:#28312cd9}
+.plate-bar{display:flex;gap:6px;align-items:center;padding:10px 16px;border-bottom:1px solid #d8e0db;font:500 15px/1.5 system-ui,sans-serif;background:#fbfcf9}
+.plate-bar>div{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plate-bar button{background:white;cursor:pointer;padding:6px 10px;border:1px solid #ced9d1;border-radius:6px;color:inherit;font:inherit;min-width:40px;min-height:40px}
+.plate-bar button:disabled{opacity:.45;cursor:default}
+.plate-bar button:last-child{background:#165741;color:white;border-color:#165741}
+.plate-scroll{display:flex;overflow:auto;overscroll-behavior:contain;user-select:none;touch-action:pan-x pan-y pinch-zoom}
+.plate-scroll.can-pan{cursor:grab}
+.plate-scroll.can-pan:active{cursor:grabbing}
+.plate-scroll img{max-width:none;max-height:none;height:auto;align-self:flex-start;display:block;flex:none;margin:auto}
+@media(max-width:540px){.plate-bar{font-size:14px;padding:8px;flex-wrap:wrap}.plate-bar>div{flex-basis:100%;font-size:13px}.plate-bar button:last-child{margin-left:auto}.plate .plate-read{font-size:.97rem}}

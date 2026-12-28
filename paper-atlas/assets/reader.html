@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>论文阅读地图</title>
+<style>
+<!--STYLE-->
+</style>
+<style>
+<!--PLATE_STYLE-->
+</style>
+</head>
+<body data-page="map" data-id="">
+<main id="map" aria-label="阅读地图">
+  <header id="mast">
+    <div class="mast-copy">
+      <p id="edition"></p>
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+    </div>
+    <button id="start" class="primary" type="button"><span>开始阅读</span><i data-icon="right"></i></button>
+  </header>
+  <div id="field" tabindex="0" aria-label="按章节展开的地图。拖动平移，滚轮缩放，方向键移动。">
+    <div id="plane">
+      <svg id="edges" aria-hidden="true"></svg>
+      <div id="nodes"></div>
+    </div>
+  </div>
+  <footer id="map-footer">
+    <div id="zoom">
+      <button id="minus" title="缩小" aria-label="缩小" data-icon="minus"></button>
+      <button id="scale" title="还原到百分之百" aria-label="还原缩放"></button>
+      <button id="plus" title="放大" aria-label="放大" data-icon="plus"></button>
+      <button id="fit" title="查看全图" aria-label="查看全图"><i data-icon="fit"></i>全图</button>
+    </div>
+    <span class="hint">拖动平移　·　滚轮缩放　·　点标题阅读</span>
+  </footer>
+</main>
+<section id="panel" aria-label="全文阅读" hidden>
+  <article id="article" tabindex="-1"></article>
+</section>
+<aside id="mini" aria-label="当前位置">
+  <button id="locate" aria-label="在地图上定位" title="点按定位，拖动查看别处">
+    <svg id="miniSvg" viewBox="0 0 240 108" aria-hidden="true"></svg>
+  </button>
+  <div id="location">
+    <span id="chapterName"></span>
+    <strong id="place"></strong>
+  </div>
+  <nav id="readerNav" aria-label="阅读导航">
+    <button id="readBack" title="返回上一步" aria-label="返回上一步"><i data-icon="left"></i><span>返回</span></button>
+    <button id="readNext" title="前进" aria-label="前进" data-icon="right"></button>
+    <button id="close" title="回到地图" aria-label="回到地图"><i data-icon="map"></i><span>地图</span></button>
+  </nav>
+</aside>
+<noscript>请在支持 JavaScript 的浏览器中打开这份地图。</noscript>
+<script type="application/json" id="atlas-data"><!--DATA--></script>
+<script>
+<!--PLATE_SCRIPT-->
+</script>
+<script>
+<!--SCRIPT-->
+</script>
+</body>
+</html>
