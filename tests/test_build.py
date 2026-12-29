@@ -33,6 +33,14 @@ class ReaderTest(unittest.TestCase):
         self.assertEqual(len(obj["figures"]),1)
         self.assertGreater(obj["figures"]["load-bars"]["w"],100)
 
+    def test_explanation_and_legacy_notes(self):
+        current = self.validate()
+        self.data["papers"][0]["limit"] = "Legacy scope note"
+        self.assertEqual(self.validate(), current)
+        self.data["papers"][0]["why"] = ""
+        with self.assertRaisesRegex(ValueError, "paper.why"):
+            self.validate()
+
     def test_duplicates(self):
         self.data["papers"][0]["id"]="flat"
         with self.assertRaises(ValueError):

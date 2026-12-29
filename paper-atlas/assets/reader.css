@@ -77,6 +77,10 @@ body[data-page="map"] #location,body[data-page="map"] #readerNav {display:none}
 .citation a,.archive-note a {color:var(--green);text-underline-offset:4px}
 .citation a {white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
 .paper-conclusion {background:var(--soft);border-left:3px solid var(--green);padding:15px 20px;margin:18px 0 22px}
+.explanation {margin:0 0 20px;padding:15px 20px 17px;background:#fff1c4;border-left:4px solid #de8615;color:#382d1b}
+.explanation .section-title {margin:0 0 6px;color:#884200;font-size:1.2em}
+.explanation .para {margin:0;line-height:1.82}
+.read-more + .continue {margin-top:10px}
 .changes {margin:0 0 23px;border-top:1px solid var(--rule)}
 .change {display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.55fr);align-items:start;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
 .changes dt {margin:0;color:var(--green);font-weight:600}
@@ -143,6 +147,7 @@ body[data-page="map"] #location,body[data-page="map"] #readerNav {display:none}
   .intro {font-size:17px}
   .eyebrow {font-size:12px;letter-spacing:.03em}
   .paper-conclusion {margin:13px 0 18px;padding:12px 15px}
+  .explanation {padding:12px 14px 14px}
   .change {display:block;padding:12px 0}
   .change dd {margin-top:5px}
   .changes .atlas-icon {display:none}

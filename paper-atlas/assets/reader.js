@@ -225,6 +225,9 @@ function measures(p) {
     p.details.map(row=>`<tr>${labels.map((l,i)=>`<td data-label="${l}">${esc(row[i])}</td>`).join('')}</tr>`).join('')+
     '</tbody></table></details>';
 }
+function explanation(p) {
+  return '<section class="explanation">'+head('怎样解释这些结果？')+para(p.why)+'</section>';
+}
 function paperCard(p) {
   return `<section class="paper-card"><h3 class="paper-title"><span>论文 ${num(p.no)}</span>${esc(p.title)}</h3>`+
     para(p.lead,'paper-brief')+changes(p)+
@@ -235,7 +238,7 @@ function renderLesson(l) {
   const content=para(`第 ${l.chapter.no} 章　·　${l.chapter.title}　/　第 ${l.no} 讲`,'eyebrow')+
     `<h1 class="page-title">${esc(l.title)}</h1>`+para(l.lead,'intro')+
     (l.sections||[]).map(s=>head(s.title)+para(s.text)+figures(s.figures)).join('');
-  const related=l.refs.length ? head('这一讲的论文')+l.refs.map(paperCard).join('') : '';
+  const related=l.refs.length ? '<section class="read-more">'+head('这一讲用到的论文')+l.refs.map(paperCard).join('')+'</section>' : '';
   return content+related+(next?step(`data-lesson="${esc(next.id)}"`,`下一讲　${num(next.no)}`,next.title):
     step('data-home','主线读完了','回到阅读地图','map'));
 }
@@ -243,9 +246,9 @@ function renderPaper(p,l) {
   const back=previous()?.kind==='lesson' && previous().id===l.id;
   const origin=[esc(p.citation),source(p.url)].filter(Boolean).join('　');
   return para(`第 ${l.no} 讲　/　论文 ${num(p.no)}`,'eyebrow')+`<h1 class="page-title">${esc(p.title)}</h1>`+
-    (origin?`<p class="citation">${origin}</p>`:'')+para(p.lead,'paper-conclusion')+
+    para(p.lead,'paper-conclusion')+explanation(p)+
+    (origin?`<p class="citation">${origin}</p>`:'')+
     (p.changes?.length?head('改了什么，结果怎样？')+changes(p):'')+measures(p)+figures(p.figures)+
-    (p.why?head('作者怎样解释？')+para(p.why):'')+(p.limit?head('结论能用到哪里？')+para(p.limit):'')+
     para(p.source,'archive-note')+step(back?'data-back':`data-lesson="${esc(l.id)}"`,`回到第 ${l.no} 讲`,l.title,'left');
 }
 function markPosition() {

@@ -93,7 +93,10 @@ def validate(data, base):
 
     inventory = set()
     for p in seq(data,"papers"):
-        fields(p, "id title citation lead why limit source", "url changes details figures", "paper")
+        fields(p, "id title citation lead why source", "url changes details figures limit", "paper")
+        # Old manifests store a separate scope note. Keep it out of the reader.
+        if "limit" in p:
+            expect(isinstance(p.pop("limit"), str), "Expected text in paper.limit")
         inventory.add(register(p["id"]))
         if "url" in p:
             url = p["url"]

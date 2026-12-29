@@ -23,12 +23,13 @@ ID 是英文字母、数字、短横线和下划线组成的字符串，首字�
 | 章节 | id、title、lessons | 无 |
 | 讲次 | id、title、lead、sections | papers，按讲解顺序排列的论文 ID 数组 |
 | 正文段 | title、text | figures，按文中出现顺序列图片 ID |
-| 论文 | id、title、citation、lead、changes、why、limit、source | url、details、figures |
+| 论文 | id、title、citation、lead、changes、why、source | url、details、figures |
 | 图版 | fig、title、read、source、file | 键名就是图片 ID |
 
 - `chapters`、`lessons`、`sections` 和根的 `papers` 均为非空对象数组。每篇论文至少挂到一讲。没有专属论文的铺垫讲可省略 papers。
 - 论文 title 用读者的问题，citation 保留真实题录和标识符。lead 先讲实质结果。changes 是非空的二列数组，每行写一项变化或比较，以及它对具体结果的影响。同一变量有两种不同的输出时分别解释。
-- why 是作者的解释。没有直接机制证据时，写清是作者推测、导读者推演还是暂无解释。limit 写不可外推之处。source 写证据位置与可见范围。可选 url 只接受不含登录信息的 HTTP 或 HTTPS 原文地址。
+- why 紧跟 lead，说明这种变化可能怎样发生。区分观察、作者推测和导读者推演。证据不足时说明哪一步还无法判断。source 写证据位置与可见范围。可选 url 只接受不含登录信息的 HTTP 或 HTTPS 原文地址。
+- 新清单省略 limit。旧清单的同名文本字段仍可读取，构建时不写入网页。更新旧清单时，把会改变结论含义的必要条件放回 lead 或对应的 changes 行。
 - details 是三列数组，每行依次为设置与对照、定量结果、条件和限制。数字必须和原始记录逐一核对。没有可靠数字就省略，不能填假数据。
 - 根的 figures 是以 ID 为键的对象。fig 写论文和图号，title 描述具体看点，read 讲怎样看、看出什么，source 给图源与页码。file 是相对于 JSON 所在目录的本地 PNG 或 JPEG 路径，写正斜杠。图片须位于该目录内，不能使用上级路径或网络地址。同一原图在多个位置只定义一次。
 - 所有字段都有白名单。正文、书目和图片最终会嵌入 HTML。作者自己的私人批注、登录信息、检索日志等保存在清单之外。
