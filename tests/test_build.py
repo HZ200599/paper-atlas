@@ -41,6 +41,17 @@ class ReaderTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "paper.why"):
             self.validate()
 
+    def test_optional_explanation_heading(self):
+        paper = self.data["papers"][0]
+        paper.pop("why_title", None)
+        self.assertNotIn("why_title", self.validate()["papers"][0])
+        paper["why_title"] = "Where does the trend reverse?"
+        self.assertEqual(self.validate()["papers"][0]["why_title"], paper["why_title"])
+        for value in ("   ", None, 1, ["heading"]):
+            paper["why_title"] = value
+            with self.assertRaisesRegex(ValueError, "paper.why_title"):
+                self.validate()
+
     def test_duplicates(self):
         self.data["papers"][0]["id"]="flat"
         with self.assertRaises(ValueError):

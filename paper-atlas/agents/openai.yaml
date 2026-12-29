@@ -1,4 +1,4 @@
 interface:
   display_name: "论文原图知识地图"
   short_description: "从筛选文献到原图讲解，把一篇论文或一个领域做成有主线的交互地图"
-  default_prompt: "用 $paper-atlas 把这个领域或这批论文做成一条能顺着读的知识主线，把原图、读图方法和证据边界放回相应步骤，生成可离线阅读的网页。"
+  default_prompt: "用 $paper-atlas 把这些论文做成一张可离线阅读的知识地图。每讲围绕一个具体问题，先给出结果，再用原图讲清依据和原因。"

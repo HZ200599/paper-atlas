@@ -11,9 +11,9 @@ Paper Atlas 是一个可以迁移的 Codex 技能，附带离线 HTML 阅读器�
 ## 读起来是什么样
 
 - 从“开始阅读”进入第一讲。每讲在正文后列出用到的论文，读完再点底部的“下一讲”。想换位置时可以拖动画布或小地图。
-- 论文卡开头直接给出结果，下方的黄色区域解释为什么可能这样。接着逐项对照实验条件和结果，具体数值默认折叠。
+- 论文卡开头直接给出结果。黄色框紧接着讲原因。原文只报告了现象时，框里会指出哪张图、哪两组数据能看出这个变化。
 - 正文讲到关键图时，图就在旁边。点图放大，关闭后继续读。回到上一讲时，原来的阅读位置会保留。
-- 作者只报告影响强弱时，卡片会标清哪些调节方向没有足够证据。作者解释和实际观察分开记录。
+- 先说清每个数字量的是什么。需要计算时，从图上找到起止位置和读数，再算出结果。具体参数默认折叠。
 
 ![正文和配图示例](lesson.png)
 
@@ -45,7 +45,7 @@ python paper-atlas/scripts/build.py paper-atlas/assets/example.json my-atlas.htm
 ## 迁移到自己的研究
 
 1. [筛选文献并安排主线](paper-atlas/references/selection.md)
-2. [逐篇提取结果、变化方向和局限](paper-atlas/references/results.md)
+2. [讲清结果、变化方向和读图依据](paper-atlas/references/results.md)
 3. [裁取原图并设计阅读顺序](paper-atlas/references/reader.md)
 4. [准备输入清单](paper-atlas/references/manifest.md) 与 [可运行示例](paper-atlas/assets/example.json)
 5. [核对正文、图片、导航和公开范围](paper-atlas/references/checks.md)

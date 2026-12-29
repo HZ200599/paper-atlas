@@ -220,13 +220,13 @@ function changes(p) {
 }
 function measures(p) {
   if(!p.details?.length)return '';
-  const labels=['设置与对照','测量结果','适用条件'];
+  const labels=['比较对象','参数与结果','测量条件与说明'];
   return `<details class="quant"><summary>查看具体参数和测量值</summary><table><thead><tr>${labels.map(l=>`<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>`+
     p.details.map(row=>`<tr>${labels.map((l,i)=>`<td data-label="${l}">${esc(row[i])}</td>`).join('')}</tr>`).join('')+
     '</tbody></table></details>';
 }
 function explanation(p) {
-  return '<section class="explanation">'+head('怎样解释这些结果？')+para(p.why)+'</section>';
+  return '<section class="explanation">'+head(p.why_title || '怎样解释这些结果？')+para(p.why)+'</section>';
 }
 function paperCard(p) {
   return `<section class="paper-card"><h3 class="paper-title"><span>论文 ${num(p.no)}</span>${esc(p.title)}</h3>`+
